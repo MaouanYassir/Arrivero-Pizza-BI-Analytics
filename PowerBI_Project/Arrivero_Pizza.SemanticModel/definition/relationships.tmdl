@@ -1,0 +1,28 @@
+relationship AutoDetected_10ed49db-5a95-48c1-b996-d86448e26a8b
+	fromColumn: 'gold Fact_Order_Details'.Restaurant_ID
+	toColumn: 'gold Dim_Restaurants'.Restaurant_ID
+
+relationship AutoDetected_533128a1-b373-4e9b-bacc-fc8a803cc65b
+	fromColumn: 'gold Fact_Orders'.Restaurant_ID
+	toColumn: 'gold Dim_Restaurants'.Restaurant_ID
+
+relationship AutoDetected_c0e59f2f-f274-44ef-a652-2e3f76dfb8f1
+	fromColumn: 'gold Fact_Order_Details'.Sales_Channel_ID
+	toColumn: 'gold Dim_Sales_Channel'.Sales_Channel_ID
+
+relationship AutoDetected_3d026e83-5298-4015-90d8-fd950020adc9
+	fromColumn: 'gold Fact_Orders'.Sales_Channel_ID
+	toColumn: 'gold Dim_Sales_Channel'.Sales_Channel_ID
+
+relationship 05501133-10ba-be49-3fe5-e6c19ba4cb45
+	fromColumn: 'gold Fact_Order_Details'.Product_ID
+	toColumn: 'gold Dim_Products'.Product_ID
+
+relationship e78ac0ff-fc03-7cff-63cb-bb1c79b8319d
+	fromColumn: 'gold Fact_Orders'.order_date
+	toColumn: 'gold Dim_Date'.Full_Date
+
+relationship ccd5af10-5619-1e2b-6afb-59975619c3b4
+	fromColumn: 'gold Fact_Order_Details'.Order_Date
+	toColumn: 'gold Dim_Date'.Full_Date
+

@@ -1,0 +1,137 @@
+table 'gold Fact_Order_Details'
+	lineageTag: 34575641-d68a-4000-8a3c-2b7e5ef20d23
+
+	column Order_Line_Key
+		dataType: string
+		lineageTag: 10d353b6-295b-46a4-a51b-19819b375621
+		summarizeBy: none
+		sourceColumn: Order_Line_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_key
+		dataType: string
+		lineageTag: eac9e1cb-dd74-4421-8370-ffa827dcd547
+		summarizeBy: none
+		sourceColumn: Order_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: acda823e-3da5-477c-8c40-cd944f678753
+		summarizeBy: none
+		sourceColumn: Order_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Restaurant_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ac0dd97-4ed3-40a9-8bf2-7d1f7b2c78e6
+		summarizeBy: none
+		sourceColumn: Restaurant_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_Channel_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c36a857-f910-4478-9f2f-5371168b4077
+		summarizeBy: none
+		sourceColumn: Sales_Channel_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Status
+		dataType: string
+		lineageTag: 130c7652-b132-4090-a9b7-8cbeec0e460f
+		summarizeBy: none
+		sourceColumn: Order_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_ID
+		dataType: string
+		lineageTag: 8735ae2e-00a1-41e8-a7ff-f02fd16a2a51
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 62cd9da5-4b8b-4dfa-9599-c8f4f3f914e7
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_price
+		dataType: double
+		lineageTag: cbf79650-5a74-4887-be33-f185dea0a188
+		summarizeBy: sum
+		sourceColumn: Unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount_Amount
+		dataType: double
+		lineageTag: 4cc9164a-1489-432e-add3-9aa0d6086a61
+		summarizeBy: sum
+		sourceColumn: Discount_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAT_Rate
+		dataType: double
+		lineageTag: d6c19302-5c2a-4613-8645-d4e2f3553003
+		summarizeBy: sum
+		sourceColumn: VAT_Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Line_Total
+		dataType: double
+		lineageTag: 144bee42-e9da-4073-a387-e8e221a50182
+		summarizeBy: sum
+		sourceColumn: Line_Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Line_Refund
+		dataType: double
+		lineageTag: e61c7b4f-cd0a-4929-a3de-6a4acbdfa88c
+		summarizeBy: sum
+		sourceColumn: Line_Refund
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold Fact_Order_Details' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    Arrivero_Pizza_DWH = Source{[Name="Arrivero_Pizza_DWH"]}[Data],
+				    gold_Fact_Order_Details = Arrivero_Pizza_DWH{[Schema="gold",Item="Fact_Order_Details"]}[Data]
+				in
+				    gold_Fact_Order_Details
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

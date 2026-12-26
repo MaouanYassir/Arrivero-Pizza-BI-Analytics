@@ -1,0 +1,89 @@
+table 'gold Dim_Products'
+	lineageTag: 87c8b815-8f95-44ee-9d18-4d4b0d67ae7d
+
+	column Product_ID
+		dataType: string
+		lineageTag: edcd7499-ff2d-4687-ac75-69f491b3b66d
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: f523821b-f771-419c-8789-c45b27cca832
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 99a456d3-8dfa-4497-bff4-4f49d8ad9dee
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 9a9704e5-9944-4a2b-b119-c47ac787c13f
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_Uccle_Price
+		dataType: double
+		lineageTag: 58805ded-d400-4e8b-8988-c2b63ba98436
+		summarizeBy: none
+		sourceColumn: POS_Uccle_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column POS_Schaerbeek_Price
+		dataType: double
+		lineageTag: cabf23e7-1594-45ca-98b4-328337ff9b3f
+		summarizeBy: none
+		sourceColumn: POS_Schaerbeek_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Uber_Uccle_Price
+		dataType: double
+		lineageTag: df8d99c6-195b-46b8-b75d-87fc5b75b7c5
+		summarizeBy: none
+		sourceColumn: Uber_Uccle_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Uber_Schaerbeek_Price
+		dataType: double
+		lineageTag: 9c2eac73-feeb-46ec-949f-fb49ac8867c7
+		summarizeBy: none
+		sourceColumn: Uber_Schaerbeek_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold Dim_Products' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    Arrivero_Pizza_DWH = Source{[Name="Arrivero_Pizza_DWH"]}[Data],
+				    gold_Dim_Products = Arrivero_Pizza_DWH{[Schema="gold",Item="Dim_Products"]}[Data]
+				in
+				    gold_Dim_Products
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "584d2a3be947a4db9205",
+  "displayName": "Sales Overview",
+  "displayOption": "FitToPage",
+  "height": 960,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FAF6ED'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "a77e2026000000000002",
+      "target": "a77e202600000000000b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a77e2026000000000002",
+      "target": "a77e202600000000000f",
+      "type": "NoFilter"
+    }
+  ]
+}

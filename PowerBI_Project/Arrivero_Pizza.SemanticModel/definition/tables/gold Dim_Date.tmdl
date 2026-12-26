@@ -1,0 +1,97 @@
+table 'gold Dim_Date'
+	lineageTag: 4d074b46-018c-4d2a-891f-d02173425017
+	dataCategory: Time
+
+	column Full_Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: bec4bd7e-0f99-4be9-9df0-dac495dd3322
+		summarizeBy: none
+		sourceColumn: Full_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a337f52-8534-4a5f-ae2e-22af6ca2b77e
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 942b1a6b-a9ac-4073-827a-e86972632d86
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Number
+		dataType: int64
+		formatString: 0
+		lineageTag: 60d8518a-d723-4a7f-b7f0-c66a67ebe1e6
+		summarizeBy: sum
+		sourceColumn: Month_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Name
+		dataType: string
+		lineageTag: 6bab93f8-2e94-48b6-8553-b979dded16be
+		summarizeBy: none
+		sourceColumn: Month_Name
+		sortByColumn: Month_Number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Month
+		dataType: string
+		lineageTag: 2d522c84-d9ff-4ee9-bed3-7359c7865e42
+		summarizeBy: none
+		sourceColumn: Year_Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday_Number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b8302ec-322c-4616-a812-347d06744d8c
+		summarizeBy: sum
+		sourceColumn: Weekday_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday_Name
+		dataType: string
+		lineageTag: 741cc934-7128-4be5-8f98-969708c5b3b8
+		summarizeBy: none
+		sourceColumn: Weekday_Name
+		sortByColumn: Weekday_Number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold Dim_Date' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    Arrivero_Pizza_DWH = Source{[Name="Arrivero_Pizza_DWH"]}[Data],
+				    gold_Dim_Date = Arrivero_Pizza_DWH{[Schema="gold",Item="Dim_Date"]}[Data],
+				    #"Colonnes renommées" = Table.RenameColumns(gold_Dim_Date,{{"Day_Number", "Weekday_Number"}})
+				in
+				    #"Colonnes renommées"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

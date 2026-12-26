@@ -1,0 +1,34 @@
+table 'gold Dim_Sales_Channel'
+	lineageTag: 6dc769c7-8be4-4853-b308-2a2052fd2a46
+
+	column Sales_Channel_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c460cc57-8a6e-4823-b6de-1ddb71317476
+		summarizeBy: none
+		sourceColumn: Sales_Channel_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_channel
+		dataType: string
+		lineageTag: 0e282a2a-d442-458a-94f3-e42a02d25255
+		summarizeBy: none
+		sourceColumn: sales_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold Dim_Sales_Channel' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    Arrivero_Pizza_DWH = Source{[Name="Arrivero_Pizza_DWH"]}[Data],
+				    gold_Dim_Sales_Channel = Arrivero_Pizza_DWH{[Schema="gold",Item="Dim_Sales_Channel"]}[Data]
+				in
+				    gold_Dim_Sales_Channel
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

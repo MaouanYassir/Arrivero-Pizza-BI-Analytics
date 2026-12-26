@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 1.3333333532015483
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 52.196490305413761,
+            "y": 668.33333333333348
+          },
+          "nodeIndex": "gold Dim_Date",
+          "nodeLineageTag": "4d074b46-018c-4d2a-891f-d02173425017",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 58.680519845643047,
+            "y": 0
+          },
+          "nodeIndex": "gold Dim_Products",
+          "nodeLineageTag": "87c8b815-8f95-44ee-9d18-4d4b0d67ae7d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1039.9263191144305,
+            "y": 768.33335399627686
+          },
+          "nodeIndex": "gold Dim_Restaurants",
+          "nodeLineageTag": "c03e413e-7b38-469b-b4e9-7190ab102393",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 871.10786461379416,
+            "y": 0
+          },
+          "nodeIndex": "gold Dim_Sales_Channel",
+          "nodeLineageTag": "6dc769c7-8be4-4853-b308-2a2052fd2a46",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 310.44316258976124,
+            "y": 325.82202432052156
+          },
+          "nodeIndex": "gold Fact_Order_Details",
+          "nodeLineageTag": "34575641-d68a-4000-8a3c-2b7e5ef20d23",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 868.17110994921563,
+            "y": 326.664047545931
+          },
+          "nodeIndex": "gold Fact_Orders",
+          "nodeLineageTag": "4f715611-efe0-421c-ba5f-d0baf8acc8d3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1271.7298288090167,
+            "y": 370.16666666666674
+          },
+          "nodeIndex": "Measures_Table",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

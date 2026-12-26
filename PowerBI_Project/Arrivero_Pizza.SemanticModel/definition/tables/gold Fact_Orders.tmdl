@@ -1,0 +1,161 @@
+table 'gold Fact_Orders'
+	lineageTag: 4f715611-efe0-421c-ba5f-d0baf8acc8d3
+
+	column Order_Key
+		dataType: string
+		lineageTag: 08328427-b42d-4feb-b2c5-8d4f16ca6ac3
+		summarizeBy: none
+		sourceColumn: Order_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Restaurant_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 05a5e668-7cfb-4cb7-bb21-266fc42b57cf
+		summarizeBy: none
+		sourceColumn: Restaurant_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_Channel_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4786ff59-8faf-4aec-acb7-1ca09083293c
+		summarizeBy: none
+		sourceColumn: Sales_Channel_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6e00dadb-4574-4436-b478-14c8bcfa07e9
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Order_Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: db381c21-7890-4a00-95ee-0fe05c7c6ab8
+		summarizeBy: none
+		sourceColumn: Order_Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Order_Status
+		dataType: string
+		lineageTag: 0ba297d6-eefe-428b-b23b-28b6645c6693
+		summarizeBy: none
+		sourceColumn: Order_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Method
+		dataType: string
+		lineageTag: 6d3f50a5-a9c9-4464-9be5-a221a2d8296e
+		summarizeBy: none
+		sourceColumn: Payment_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gross_Amount
+		dataType: double
+		lineageTag: 9be9287a-ed1f-4e88-8472-876990185ed5
+		summarizeBy: sum
+		sourceColumn: Gross_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount_Amount
+		dataType: double
+		lineageTag: 710d63e0-e86c-481a-9e8a-b2b6a7e121ec
+		summarizeBy: sum
+		sourceColumn: Discount_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Net_Amount
+		dataType: double
+		lineageTag: 91f07544-153a-442c-a6b3-3002d3e2a8fd
+		summarizeBy: sum
+		sourceColumn: Net_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAT_Amount
+		dataType: double
+		lineageTag: a1a9a756-f6f0-42f9-a956-09561257be04
+		summarizeBy: sum
+		sourceColumn: VAT_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Refund_Amount
+		dataType: double
+		lineageTag: f33fc615-e6c4-4c53-8495-e31a187ffc94
+		summarizeBy: sum
+		sourceColumn: Refund_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Commission_Amount
+		dataType: double
+		lineageTag: 516a9881-c3cb-4770-8f97-a2d76b680d36
+		summarizeBy: sum
+		sourceColumn: Commission_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Other_Fees
+		dataType: double
+		lineageTag: fc21b448-2214-49c6-a61d-3fdc7cc0df9a
+		summarizeBy: sum
+		sourceColumn: Other_Fees
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Net_payout
+		dataType: double
+		lineageTag: 5d2bd671-0594-4750-9111-e19030b7e3f5
+		summarizeBy: sum
+		sourceColumn: Net_payout
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold Fact_Orders' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    Arrivero_Pizza_DWH = Source{[Name="Arrivero_Pizza_DWH"]}[Data],
+				    gold_Fact_Orders = Arrivero_Pizza_DWH{[Schema="gold",Item="Fact_Orders"]}[Data]
+				in
+				    gold_Fact_Orders
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

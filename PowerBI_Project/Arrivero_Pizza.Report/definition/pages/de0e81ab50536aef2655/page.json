@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "de0e81ab50536aef2655",
+  "displayName": "Order Performance",
+  "displayOption": "FitToPage",
+  "height": 960,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FAF6ED'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "d5fe5f110cc72eb668bf",
+      "target": "ffa4ad088de16753cef5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d5fe5f110cc72eb668bf",
+      "target": "0f7165b066c33847aa72",
+      "type": "NoFilter"
+    }
+  ]
+}

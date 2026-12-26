@@ -1,0 +1,107 @@
+table Measures_Table
+	lineageTag: c05ce418-86f5-4717-932b-9b8df7487938
+
+	measure Total_Net_Payout =
+			
+			CALCULATE(
+			    SUM('gold Fact_Orders'[Net_payout]),
+			    'gold Fact_Orders'[Order_Status] <> "Cancelled"
+			)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: c87d9a87-e3f2-4e0e-9898-84d457870e67
+
+	measure Total_Orders = DISTINCTCOUNT('gold Fact_Orders'[Order_Key])
+		formatString: 0
+		lineageTag: 7bb3db64-3498-47f0-9248-6c3007d268e8
+
+	measure Completed_Orders = CALCULATE(DISTINCTCOUNT('gold Fact_Orders'[Order_Key]), OR ( 'gold Fact_Orders'[Order_Status] = "Completed", 'gold Fact_Orders'[Order_Status] = "Partially Refunded" ))
+		formatString: 0
+		lineageTag: 73327ee7-fa0a-4981-817f-249c97577b1a
+
+	measure Cancelled_Orders = CALCULATE(DISTINCTCOUNT('gold Fact_Orders'[Order_Key]), 'gold Fact_Orders'[Order_Status] = "Cancelled")
+		formatString: 0
+		lineageTag: 661dcbce-ca3e-48e9-bf0a-11f087962843
+
+	measure Refunded_Orders = CALCULATE(DISTINCTCOUNT('gold Fact_Orders'[Order_Key]), 'gold Fact_Orders'[Order_Status] = "Refunded")
+		formatString: 0
+		lineageTag: bcf1efc7-fd8b-4ee2-b497-694c6d57c721
+
+	measure Cancellation_Rate = DIVIDE([Cancelled_Orders],[Total_Orders])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: aad11b27-aa4f-4b46-afca-b1d844f8c20d
+
+	measure Average_Order_Value = DIVIDE([Total_Net_Payout], [Completed_Orders])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 1926d504-d76c-4994-8650-49d53878d6b3
+
+	measure Average_Daily_Sales = DIVIDE([Total_Net_Payout],COUNTROWS('gold Dim_Date'))
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 4a92e3d9-3857-42a7-9067-98e8de270084
+
+	measure Average_Daily_Orders = DIVIDE([Completed_Orders], COUNTROWS('gold Dim_Date'))
+		formatString: 0.00
+		lineageTag: 0c9de682-8e74-49f0-85de-283d31c186b9
+
+	measure Total_Products_Sold = CALCULATE(SUM('gold Fact_Order_Details'[Quantity]), 'gold Fact_Order_Details'[Order_Status] in {"Completed", "Partially Refunded"})
+		formatString: 0
+		lineageTag: 0953a2d6-c9c9-4ed2-85ea-1f2a5cd9ce0d
+
+	measure Product_Rank = RANKX(ALLSELECTED('gold Dim_Products'), [Total_Products_Sold],,DESC,Dense)
+		formatString: 0
+		lineageTag: aa57e436-718f-4ed4-8986-180497d42629
+
+	measure Net_Payout_Previous_Month = CALCULATE([Total_Net_Payout], PREVIOUSMONTH('gold Dim_Date'[Full_Date]))
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: a678386c-62c8-49ef-b862-b323858a9434
+
+	measure Net_Payout_MoM_Growth =
+			IF(
+			    HASONEFILTER('gold Dim_Date'[Month_Name]) && HASONEVALUE('gold Dim_Date'[Year_Month]),
+			    DIVIDE(([Total_Net_Payout]-[Net_Payout_Previous_Month]), [Net_Payout_Previous_Month]),
+			    BLANK()
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 82206b9b-c3cf-46ff-86e3-ba1f664d4454
+
+	measure Net_Payout_YTD = TOTALYTD([Total_Net_Payout],'gold Dim_Date'[Full_Date])
+		lineageTag: 1a4d4668-ed77-4e65-b8b6-0b99d815802b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Completed_Orders_Previous_Month = CALCULATE([Completed_Orders], PREVIOUSMONTH('gold Dim_Date'[Full_Date]))
+		formatString: 0
+		lineageTag: 7f91e19a-5c0d-4bc6-9800-9522471c6f93
+
+	measure Completed_Orders_MoM_Growth =
+			IF(
+			    HASONEFILTER('gold Dim_Date'[Month_Name]) && HASONEVALUE('gold Dim_Date'[Year_Month]),
+			    DIVIDE(([Completed_Orders] - [Completed_Orders_Previous_Month]), [Completed_Orders_Previous_Month]),
+			    BLANK()
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 23290202-4ba6-4a31-9196-53ac13ac974b
+
+	measure Average_Products_Per_Order = DIVIDE([Total_Products_Sold], [Completed_Orders])
+		formatString: 0.00
+		lineageTag: d3d7d2be-24d2-4ddf-b2f4-f1e54ba6aa08
+
+	measure Distinct_Products_Sold = CALCULATE( DISTINCTCOUNT('gold Fact_Order_Details'[Product_ID]), or ('gold Fact_Order_Details'[Order_Status] = "Completed", 'gold Fact_Order_Details'[Order_Status] = "Partially Refunded"))
+		formatString: 0
+		lineageTag: a89622ee-e52f-42fd-b9f3-f06096c243f4
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 07a765dc-156b-4930-8c05-ed7a08aa2ba1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Table = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 7757afcc8d334b77b5540e9652e774ea
+

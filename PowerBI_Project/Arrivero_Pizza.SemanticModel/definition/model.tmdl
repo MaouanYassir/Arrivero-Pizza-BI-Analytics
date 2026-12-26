@@ -1,0 +1,25 @@
+model Model
+	culture: fr-BE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-BE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold Dim_Date","gold Dim_Products","gold Dim_Restaurants","gold Dim_Sales_Channel","gold Fact_Order_Details","gold Fact_Orders"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'gold Dim_Date'
+ref table 'gold Dim_Products'
+ref table 'gold Dim_Restaurants'
+ref table 'gold Dim_Sales_Channel'
+ref table 'gold Fact_Order_Details'
+ref table 'gold Fact_Orders'
+ref table Measures_Table
+
+ref cultureInfo fr-BE
+
